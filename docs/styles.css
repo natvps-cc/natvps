@@ -847,8 +847,13 @@ a { color: inherit; }
   width: 100%;
   border-collapse: collapse;
   font-size: 13.5px;
-  min-width: 620px;
+  min-width: 0;
   font-variant-numeric: tabular-nums;
+}
+
+.tbl-mob-specs,
+.tbl-mob-tot {
+  display: none;
 }
 
 .data-table th, .data-table td {
@@ -1133,6 +1138,7 @@ a { color: inherit; }
   .locations-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plans-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tbl-col-net { display: none; }
   .ag-pillars { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .toolkit-grid { grid-template-columns: minmax(0, 1fr); }
   .cmd-box code {
@@ -1155,6 +1161,17 @@ a { color: inherit; }
   .selector-card { padding: 15px 16px; }
   .selector-top { margin-bottom: 10px; }
   .plans-grid, .plans-grid--3 { grid-template-columns: minmax(0, 1fr); }
+  .tbl-col-cpu, .tbl-col-disk, .tbl-col-net, .tbl-col-tot { display: none; }
+  .tbl-mob-specs, .tbl-mob-tot {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink-600);
+    font-weight: 400;
+    margin-top: 2px;
+    white-space: normal;
+  }
+  .table-shell { padding: 4px 12px; border-radius: 20px; }
+  .data-table th, .data-table td { padding: 11px 6px; }
   .term-pills { padding: 4px; gap: 4px; width: 100%; justify-content: flex-start; }
   .term-pill { padding: 6px 10px; font-size: 12.5px; }
   .term-card { padding: 20px 18px; border-radius: 22px; }

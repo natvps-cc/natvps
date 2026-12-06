@@ -177,19 +177,20 @@
       });
       html += '</div>';
     } else {
-      html += '<div class="table-shell"><table class="data-table"><thead><tr><th>Plan</th><th>CPU &amp; RAM</th><th>NVMe &amp; Transfer</th><th>Networking</th><th>Effective /mo</th><th>Total Billed</th><th></th></tr></thead><tbody>';
+      html += '<div class="table-shell"><table class="data-table"><thead><tr><th>Plan</th><th class="tbl-col-cpu">CPU &amp; RAM</th><th class="tbl-col-disk">NVMe &amp; Transfer</th><th class="tbl-col-net">Networking</th><th>Price</th><th class="tbl-col-tot">Total Billed</th><th></th></tr></thead><tbody>';
       MICRO_PLANS.forEach(function (p) {
         var pr = microPricing(p);
         var url = "https://my.natvps.cc/products/" + loc.cat + "/" + p.slugBase + loc.suffix + "/checkout";
         var shortDom = p.dom.replace("Auto-TLS ", "");
+        var totStr = (pr.anchor ? '<span class="plan-strike">' + fmt(pr.anchor) + '</span>' : "") + '<span style="font-weight:500;color:#0B1220;">' + fmt(pr.total) + '</span> ' + pr.cycle;
         html += (
           '<tr>' +
-            '<td><span style="font-weight:550;color:#0B1220;">' + p.name + '</span></td>' +
-            '<td>' + p.vcpu + ' · ' + p.ram + '</td>' +
-            '<td>' + p.disk + ' · ' + p.bw + '</td>' +
-            '<td>' + shortDom + ' · ' + (loc.hasIpv6 ? "/80 IPv6" : "20 Ports") + '</td>' +
-            '<td><span style="color:#0351FB;font-weight:500;">' + fmt(pr.mo) + '/mo</span></td>' +
-            '<td>' + (pr.anchor ? '<span class="plan-strike">' + fmt(pr.anchor) + '</span>' : "") + '<span style="font-weight:500;color:#0B1220;">' + fmt(pr.total) + '</span> ' + pr.cycle + '</td>' +
+            '<td><span style="font-weight:500;color:#0B1220;">' + p.name + '</span><span class="tbl-mob-specs">' + p.vcpu.replace(" vCores", "vC").replace(" vCore", "vC") + ' · ' + p.ram.replace(" RAM", "") + ' · ' + p.disk.replace(" NVMe", "") + '</span></td>' +
+            '<td class="tbl-col-cpu">' + p.vcpu + ' · ' + p.ram + '</td>' +
+            '<td class="tbl-col-disk">' + p.disk + ' · ' + p.bw + '</td>' +
+            '<td class="tbl-col-net">' + shortDom + ' · ' + (loc.hasIpv6 ? "/80 IPv6" : "20 Ports") + '</td>' +
+            '<td><span style="color:#0351FB;font-weight:500;">' + fmt(pr.mo) + '/mo</span><span class="tbl-mob-tot">' + fmt(pr.total) + ' ' + pr.cycle + '</span></td>' +
+            '<td class="tbl-col-tot">' + totStr + '</td>' +
             '<td style="text-align:right;"><a class="btn btn-primary" style="height:32px;padding:0 13px;font-size:13px;" href="' + url + '">Deploy &rarr;</a></td>' +
           '</tr>'
         );
