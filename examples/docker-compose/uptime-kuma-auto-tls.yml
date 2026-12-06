@@ -1,0 +1,23 @@
+# Docker Compose Example on natvps.cc NAT LXC (512 MB+ RAM plans)
+# Docs: https://docs.natvps.cc
+#
+# How 80/443 Auto-TLS works with Docker on natvps.cc:
+# 1. Bind your web service to 0.0.0.0:3001 inside the container (as below).
+# 2. Point an A record (e.g. status.yourdomain.com) to your node's shared IPv4.
+# 3. In https://my.natvps.cc -> Domains (80/443 Auto-TLS), map:
+#       status.yourdomain.com  ->  Port 3001
+# 4. Let's Encrypt HTTPS + HTTP/2 + WebSockets activate automatically in ~10s
+#    without exposing a non-standard port in your public URL!
+
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - kuma-data:/app/data
+
+volumes:
+  kuma-data:

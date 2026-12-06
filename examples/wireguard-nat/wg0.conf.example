@@ -1,0 +1,26 @@
+# WireGuard Server Configuration for natvps.cc NAT LXC Containers
+# Docs: https://docs.natvps.cc/ipv4-port-forwarding
+#
+# Usage:
+# 1. Pick ONE allocated UDP port from your 20 forwarded ports in https://my.natvps.cc
+#    (for example: external UDP 24510 -> container UDP 24510).
+# 2. Set ListenPort below to match that port, and set your client's Endpoint to:
+#    <SHARED_HOST_IPV4>:24510  (or [<CONTAINER_IPV6>]:24510 in US / Finland).
+# 3. Note: You can also deploy the pre-configured "WireGuard" or "AmneziaWG"
+#    1-Click App in under 5 seconds directly from my.natvps.cc with instant QR codes!
+
+[Interface]
+Address = 10.66.66.1/24
+ListenPort = 24510
+PrivateKey = <SERVER_PRIVATE_KEY>
+MTU = 1420
+
+# Enable IPv4 forwarding and masquerade VPN client traffic onto eth0
+PostUp = sysctl -w net.ipv4.ip_forward=1; iptables -t nat -A POSTROUTING -s 10.66.66.0/24 -o eth0 -j MASQUERADE; iptables -A FORWARD -i wg0 -j ACCEPT; iptables -A FORWARD -o wg0 -j ACCEPT
+PostDown = iptables -t nat -D POSTROUTING -s 10.66.66.0/24 -o eth0 -j MASQUERADE; iptables -D FORWARD -i wg0 -j ACCEPT; iptables -D FORWARD -o wg0 -j ACCEPT
+
+[Peer]
+# Laptop / Phone Client 1
+PublicKey = <CLIENT_PUBLIC_KEY>
+PresharedKey = <OPTIONAL_PRESHARED_KEY>
+AllowedIPs = 10.66.66.2/32
