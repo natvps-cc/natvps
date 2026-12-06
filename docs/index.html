@@ -3,325 +3,384 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>natvps.cc - NVMe NAT LXC VPS, Shared R9700 GPU &amp; Game Hosting Reference</title>
-  <meta name="description" content="Open-source NAT LXC diagnostic scripts, network benchmarks, and multi-year pricing reference for natvps.cc across USA (Tampa), Lithuania (Vilnius), and Finland (Helsinki) starting from $5.50/year." />
+  <title>natvps.cc · NVMe NAT LXC VPS, Shared AMD R9700 GPU &amp; Game Hosting</title>
+  <meta name="description" content="Open-source NAT LXC diagnostic toolkit, live multi-region latency benchmarks, and transparent multi-year pricing for natvps.cc across USA (Tampa), Lithuania (Vilnius), and Finland (Helsinki) from $5.50/yr ($0.37/mo on 3-yr plans)." />
   <link rel="canonical" href="https://natvps-cc.github.io/natvps/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/natvps-favicon.svg" />
+  <link rel="preload" href="./assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="natvps.cc - Toolkit, Benchmarks &amp; Multi-Year NAT VPS Pricing" />
-  <meta property="og:description" content="Instant NVMe NAT LXC containers from $5.50/yr ($0.37/mo on 3-yr plans), built-in 80/443 Let's Encrypt Auto-TLS, /80 IPv6, Shared AMD R9700 GPU slices, and 50+ game servers." />
+  <meta property="og:title" content="natvps.cc · Instant NVMe NAT LXC, Shared AMD R9700 GPU &amp; Game Hosting" />
+  <meta property="og:description" content="AMD EPYC, Ryzen 9 &amp; Core i7 NVMe containers with 20 IPv4 ports + SSH, built-in 80/443 Auto-TLS domains, /80 IPv6, and 70 1-Click Apps from $5.50/yr." />
   <meta property="og:url" content="https://natvps-cc.github.io/natvps/" />
+  <meta property="og:image" content="https://natvps.cc/assets/og-cover.jpg?v=2" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "natvps.cc",
-    "legalName": "yeyok sp",
-    "url": "https://natvps.cc",
-    "sameAs": [
-      "https://github.com/natvps-cc",
-      "https://github.com/natvps-cc/natvps",
-      "https://docs.natvps.cc"
-    ],
-    "description": "Instant NVMe NAT LXC Virtual Servers, Shared AMD Radeon AI PRO R9700 GPU Slices, and Dedicated Game Hosting across USA, Lithuania, and Finland."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://natvps.cc/#organization",
+        "name": "natvps.cc",
+        "legalName": "yeyok sp",
+        "url": "https://natvps.cc/",
+        "logo": "https://natvps.cc/logos/natvps-logo-light.svg",
+        "sameAs": [
+          "https://github.com/natvps-cc",
+          "https://github.com/natvps-cc/natvps",
+          "https://docs.natvps.cc",
+          "https://t.me/natvps_cc",
+          "https://discord.gg/F95VFuscuV",
+          "https://x.com/natvpscc"
+        ]
+      },
+      {
+        "@type": "Product",
+        "name": "natvps.cc NVMe NAT LXC Virtual Server",
+        "brand": { "@type": "Brand", "name": "natvps.cc" },
+        "description": "Unprivileged Incus NVMe Linux containers across USA, Lithuania, and Finland with 20 TCP/UDP IPv4 ports + 1 SSH port, built-in 80/443 Let's Encrypt Auto-TLS domains, /80 IPv6, and 70 1-Click Apps.",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "USD",
+          "lowPrice": "5.50",
+          "highPrice": "179.82",
+          "offerCount": "17",
+          "url": "https://natvps.cc/vps"
+        }
+      }
+    ]
   }
   </script>
-  <style>
-    :root {
-      --bg: #F8FAFC;
-      --card: #FFFFFF;
-      --ink: #0B1220;
-      --muted: #475569;
-      --line: #E2E8F0;
-      --blue: #0351FB;
-      --blue-soft: #EFF6FF;
-      --green-bg: #DCFCE7;
-      --green-ink: #15803D;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-      color: var(--ink);
-      background: var(--bg);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--line);
-      padding: 18px 0;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .brand { font-size: 20px; font-weight: 800; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
-    .brand span { color: var(--blue); }
-    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
-    .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover { color: var(--blue); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.14s ease, opacity 0.14s ease;
-    }
-    .btn-primary { background: var(--blue); color: #FFFFFF !important; }
-    .btn-outline { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
-    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .hero { padding: 56px 0 36px; }
-    .pill {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--blue-soft);
-      color: var(--blue);
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-    h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 14px; }
-    .lede { font-size: 17px; color: var(--muted); max-width: 760px; margin: 0 0 24px; }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-    section { margin: 28px 0; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.035);
-    }
-    h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 6px; }
-    .sub { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; }
-    pre {
-      background: #0B1220;
-      color: #E2E8F0;
-      padding: 14px 16px;
-      border-radius: 12px;
-      overflow-x: auto;
-      font-size: 13.5px;
-      margin: 10px 0 16px;
-    }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 680px; }
-    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
-    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
-    tr:last-child td { border-bottom: none; }
-    .save {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--green-bg);
-      color: var(--green-ink);
-      font-size: 11px;
-      font-weight: 800;
-    }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .mini-card { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: #FAFBFD; }
-    .mini-card h3 { margin: 0 0 6px; font-size: 16.5px; }
-    .mini-card p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
-    .mini-card a { color: var(--blue); font-weight: 700; font-size: 13.5px; text-decoration: none; }
-    .mini-card a:hover { text-decoration: underline; }
-    footer {
-      margin-top: 48px;
-      padding: 28px 0 44px;
-      border-top: 1px solid var(--line);
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
-  </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="https://natvps.cc">natvps<span>.cc</span></a>
-      <nav class="nav-links" aria-label="Primary links">
-        <a href="https://natvps.cc/vps">NAT LXC &amp; GPU</a>
-        <a href="https://natvps.cc/game-servers">Game Hosting</a>
-        <a href="https://natvps.cc/dedicated">Bare-Metal</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="https://natvps.cc" aria-label="natvps.cc homepage">
+        <img src="./assets/natvps-logo-light.svg" alt="natvps.cc" width="148" height="28" />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#tariffs">NAT LXC &amp; GPU</a>
+        <a href="https://natvps.cc/game-servers">Game Servers</a>
+        <a href="https://natvps.cc/dedicated">Dedicated</a>
+        <a href="https://natvps.cc/apps">70 1-Click Apps</a>
+        <a href="#toolkit">CLI Toolkit</a>
         <a href="https://natvps.cc/looking-glass">Looking Glass</a>
         <a href="https://docs.natvps.cc">Docs</a>
-        <a href="https://github.com/natvps-cc/natvps">GitHub Repo</a>
-        <a class="btn btn-primary" href="https://natvps.cc/vps#tariffs">Deploy from $5.50/yr &rarr;</a>
       </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="https://github.com/natvps-cc/natvps">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="btn btn-primary" href="https://natvps.cc/vps#tariffs">
+          <span>Deploy Server</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="wrap">
+  <main>
+    <!-- 1. Luminous Hero + 3 Core Pillars -->
     <section class="hero">
-      <span class="pill">Open-Source Toolkit · Benchmarks · Transparent Pricing</span>
-      <h1>Instant NVMe NAT LXC, Shared AMD R9700 GPU &amp; Game Hosting</h1>
-      <p class="lede">
-        Deploy unprivileged Incus NVMe containers in under 60 seconds across the <strong>United States (Tampa, FL)</strong>, <strong>Lithuania (Vilnius)</strong>, and <strong>Finland (Helsinki)</strong> with 20 exclusive IPv4 ports + SSH, built-in 80/443 Let's Encrypt Auto-TLS domain routing, routed <code>/80</code> IPv6, and 70 1-Click Apps.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://natvps.cc">Visit natvps.cc &rarr;</a>
-        <a class="btn btn-outline" href="https://natvps.cc/looking-glass">Test Live Latency</a>
-        <a class="btn btn-outline" href="https://docs.natvps.cc">Read Documentation</a>
+      <div class="container">
+        <div class="hero-center">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span>Open-Source Toolkit · Live RTT · Multi-Year Plan Reference</span>
+          </div>
+
+          <h1>
+            Ditch the Cloud Tax.
+            <span class="hero-accent">Servers from $0.37/mo.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Instant NVMe LXC containers across the United States, Lithuania, and Finland with 20 IPv4 ports + SSH, built-in 80/443 Let's Encrypt Auto-TLS domains, routed <code>/80</code> IPv6, Shared AMD R9700 GPUs, and 70 1-Click Apps.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="#tariffs">
+              <span>Explore Plans &amp; Live RTT</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn-ghost btn-large" href="https://natvps.cc">
+              <span>Open natvps.cc Storefront</span>
+            </a>
+          </div>
+
+          <div class="hero-stage-price">
+            Starting at <strong>$0.46</strong>/mo on 1-yr (<strong>$5.50</strong>/yr) · down to <strong>$0.37</strong>/mo on 3-yr plans (<strong>Save 20%</strong>)
+          </div>
+
+          <div class="hero-hw-brands" aria-label="Powered by AMD EPYC, AMD Ryzen, and Intel Core processors">
+            <svg class="hero-hw-svg" viewBox="0 0 438 50.3" fill="currentColor" role="img" aria-label="AMD EPYC">
+              <path d="M49.53,46.96h-11.7l-3.58-8.63H14.76l-3.26,8.63H0L17.57,3.37h12.59L49.53,46.96z M24.03,13.78l-6.39,16.94h13.42L24.03,13.78z"/><path d="M92.02,3.37h9.46v43.59H90.61V19.73L78.85,33.4h-1.66L65.43,19.73v27.23H54.56V3.37h9.46l14,16.17L92.02,3.37z"/><path d="M129.01,3.37c15.91,0,24.09,9.9,24.09,21.86c0,12.53-7.92,21.73-25.31,21.73h-18.02V3.37H129.01z M120.63,38.97h7.09c10.93,0,14.19-7.41,14.19-13.81c0-7.48-4.03-13.8-14.32-13.8h-6.96V38.97z"/><polygon points="197.19,13.7 174.72,13.7 161.01,0 210.89,0 210.89,49.88 197.19,36.18"/><polygon points="174.7,36.19 174.7,16.45 160.59,30.55 160.59,50.3 180.34,50.3 194.44,36.19"/>
+              <g transform="translate(232,-166.1) scale(2.493)"><polygon points="0,67.98 0,71.48 17.48,71.48 17.48,67.98"/><polygon points="0,74.97 0,85.46 17.48,85.46 17.48,81.97 3.5,81.97 3.5,78.47 17.48,78.47 17.48,74.97"/><polygon points="52.41,74.91 47.4,67.98 43.08,67.98 50.64,78.47 50.64,85.46 54.14,85.46 54.14,78.47 61.74,67.98 57.42,67.98"/><path d="M64.94,81.96c0,1.93,1.57,3.5,3.5,3.5h14v-3.5H68.69c-0.14,0-0.25-0.11-0.25-0.25v-9.99c0-0.14,0.11-0.25,0.25-0.25h13.75v-3.5h-14c-1.93,0-3.5,1.57-3.5,3.5V81.96z"/><path d="M36.96,67.98H22.98v3.5h13.74c0.14,0,0.25,0.11,0.25,0.25v3c0,0.14-0.11,0.25-0.25,0.25H22.98v10.49h3.5v-6.99h10.49c1.93,0,3.5-1.57,3.5-3.5v-3.5C40.46,69.54,38.9,67.98,36.96,67.98z"/></g>
+            </svg>
+            <span class="hero-hw-sep" aria-hidden="true"></span>
+            <svg class="hero-hw-svg" viewBox="0 0 495 50.3" fill="currentColor" role="img" aria-label="AMD Ryzen">
+              <path d="M49.53,46.96h-11.7l-3.58-8.63H14.76l-3.26,8.63H0L17.57,3.37h12.59L49.53,46.96z M24.03,13.78l-6.39,16.94h13.42L24.03,13.78z"/><path d="M92.02,3.37h9.46v43.59H90.61V19.73L78.85,33.4h-1.66L65.43,19.73v27.23H54.56V3.37h9.46l14,16.17L92.02,3.37z"/><path d="M129.01,3.37c15.91,0,24.09,9.9,24.09,21.86c0,12.53-7.92,21.73-25.31,21.73h-18.02V3.37H129.01z M120.63,38.97h7.09c10.93,0,14.19-7.41,14.19-13.81c0-7.48-4.03-13.8-14.32-13.8h-6.96V38.97z"/><polygon points="197.19,13.7 174.72,13.7 161.01,0 210.89,0 210.89,49.88 197.19,36.18"/><polygon points="174.7,36.19 174.7,16.45 160.59,30.55 160.59,50.3 180.34,50.3 194.44,36.19"/>
+              <g transform="translate(-40.91,-170.02) scale(2.5387)"><polygon points="149.4,71.73 161.33,71.73 149.4,82.01 149.4,85.46 166.56,85.46 166.56,82.03 154.63,82.03 166.56,71.76 166.56,68.3 149.4,68.3"/><polygon points="136.76,75.11 131.85,68.3 127.61,68.3 135.03,78.6 135.03,85.46 138.46,85.46 138.46,78.6 145.92,68.3 141.68,68.3"/><polygon points="171.35,68.3 171.35,71.73 188.52,71.73 188.52,68.3"/><polygon points="171.35,75.16 171.35,85.47 188.52,85.47 188.52,82.03 174.79,82.03 174.79,78.6 188.52,78.6 188.52,75.16"/><path d="M110.93,78.6h6.34l3.97,6.87h3.97l-3.97-6.87c1.9,0,3.43-1.54-3.43-3.43v-3.43c0-1.9-1.54-3.43-3.43-3.43H107.5v3.43h13.49c0.13,0,0.24,0.11,0.24,0.24v2.95c0,0.13-0.11,0.24-0.24,0.24H107.5v10.3h3.43V78.6z"/><polygon points="207.46,68.3 207.46,80.24 197.18,68.3 193.73,68.3 193.73,85.46 197.16,85.46 197.16,73.53 207.43,85.46 210.89,85.46 210.89,68.3"/></g>
+            </svg>
+            <span class="hero-hw-sep" aria-hidden="true"></span>
+            <svg class="hero-hw-svg hero-hw-svg--intel" viewBox="55 54 650 118" fill="currentColor" role="img" aria-label="Intel Core">
+              <path d="M55.844681 56.594347H77.75862v21.883259H55.844681Z"/><path d="M77.23686 170.4394V91.63361H56.496882v78.80579Zm137.74475.78155v-19.27811c-3.00011 0-5.60892-.13026-7.56551-.52103-2.08705-.39078-3.78277-1.04206-4.82629-2.21439a9.3003798 9.2873591 0 0 1-2.21748-4.68926c-.26088-1.95386-.52176-4.55902-.52176-7.55493V109.4789h15.00061V91.763868h-15.00061V61.023102h-20.73998v76.070388c0 6.38261.52176 11.85343 1.69572 16.28218 1.04352 4.2985 3.00012 7.81544 5.47848 10.42059 2.6088 2.60516 6.00025 4.55902 10.17433 5.73133 4.17408 1.17233 9.52214 1.69336 15.91369 1.69336Zm119.09183-.78155V54.901h-20.73997v115.5384ZM159.15325 99.449063c-5.73936-6.252362-13.82664-9.378541-24.13141-9.378541-4.95673 0-9.52214 1.042064-13.56578 2.995921-4.04364 1.953866-7.56553 4.81953-10.30477 8.466737l-1.17396 1.43283v-11.3324h-20.4791v78.80579h20.60954v-40.51008c.26088-7.29441 2.08704-12.89549 5.47848-16.28219 3.65233-3.77746 8.08729-5.60106 13.17446-5.60106 6.00024 0 10.56565 1.8236 13.56577 5.47081 3.00013 3.51695 4.43497 8.59699 4.5654 15.10987v41.94291h21.00086v-44.67832c0-11.20215-2.86968-20.05966-8.73949-26.312018Zm143.35368 31.522317c0-5.60107-1.04352-10.94162-3.00012-15.89142-1.95661-4.94978-4.82629-9.24828-8.34817-13.02575-3.52188-3.647204-7.82641-6.643126-12.91357-8.72725-4.95672-2.084125-10.56565-3.12618-16.43545-3.12618-5.60893 0-11.08741 1.042055-16.04414 3.256438-4.95672 2.084124-9.39168 5.080037-13.04401 8.727252-3.65232 3.64721-6.65244 8.07597-8.73949 13.02575-2.08703 4.94979-3.261 10.29034-3.261 16.02168 0 5.73133 1.04353 11.07188 3.13056 16.02167 2.08705 4.94978 4.95673 9.37853 8.47861 13.02575 3.65233 3.6472 8.08729 6.64313 13.17445 8.72725 5.08717 2.08412 10.82654 3.25643 16.95722 3.25643 17.60942 0 28.56638-7.9457 35.08838-15.50064l-15.0006-11.3324c-3.13057 3.77746-10.56565 8.85752-19.95734 8.85752-5.8698 0-10.69609-1.30258-14.34842-4.03798-3.65232-2.73541-6.13068-6.38262-7.43508-10.94164l-.26088-.78154h61.95905v-7.42468Zm-61.82861-7.16416c0-5.73133 6.65246-15.89141 20.87042-15.89141 14.34841 0 20.87042 10.02982 20.87042 15.76115h-41.87128Z"/>
+              <g transform="translate(314,-100.8)"><path d="M240.99515 204.29963h27.40058c7.17634 0 12.78694 5.61061 12.78694 12.78699 0 7.17638-5.6106 12.787-12.78694 12.787h-27.40058Zm-12.26501-11.09078v77.63537h12.26501V240.8339h24.66053l16.7013 30.01032h13.30885l-17.74514-31.05416s15.52699-5.61061 15.52699-22.70344c0-13.30892-10.56879-23.87777-24.92147-23.87777h-39.6656ZM52.975 232.09177c0 22.18154 17.745136 39.92676 41.100868 39.92676 21.137592 0 32.228302-15.52707 32.228302-15.52707l-7.82874-7.82878s-8.35065 12.26508-24.399562 12.26508-28.835848-12.787-28.835848-28.83599c0-16.049 12.786936-28.83599 28.835848-28.83599 16.048912 0 23.877642 11.61268 23.877642 11.61268l7.82875-7.82877s-10.5688-15.00516-31.575913-15.00516c-23.355733 0-41.100868 17.74523-41.100868 39.92676m92.901011 0c0-16.04898 12.78693-28.836 28.83584-28.836 16.04892 0 28.83585 12.78702 28.83585 28.836 0 16.04899-12.78693 28.836-28.83585 28.836-16.04891 0-28.83584-12.78701-28.83584-28.836m-12.26501 0c0 22.18153 17.74512 39.92676 41.10085 39.92676s41.10087-17.74523 41.10087-39.92676c0-22.18153-17.74514-39.92676-41.10087-39.92676s-41.10085 17.74523-41.10085 39.92676m212.68066-28.836c14.22219 0 25.9653 10.04693 28.31392 23.61682h-56.75834c2.43233-13.71415 14.386-23.68476 28.31393-23.61682m-41.10086 28.836c0 22.18153 17.74514 39.92676 41.10086 39.92676 17.09275 0 27.79202-6.65446 35.09884-15.26612l-9.39449-7.17638c-6.65442 8.35071-15.00506 11.61269-25.57386 11.61269-14.2222 0-25.83483-10.17741-28.31394-23.48632h69.02337c.26096-1.82672.39143-3.65344.39143-5.61063 0-22.18153-17.74514-39.92676-41.10086-39.92676-23.35573 0-41.10088 17.74523-41.10088 39.92676"/></g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="ag-pillars" aria-label="Core server product lines">
+          <a class="ag-pillar" href="https://natvps.cc/vps">
+            <span class="ag-pillar-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 3.5L27 9.8V22.2L16 28.5L5 22.2V9.8L16 3.5Z" />
+                <path d="M5 9.8L16 16.1L27 9.8" />
+                <path d="M16 16.1V28.5" />
+              </svg>
+            </span>
+            <h2 class="ag-pillar-title"><span>Virtual &amp; GPU Servers</span><span class="ag-pillar-arr" aria-hidden="true">&rarr;</span></h2>
+            <p class="ag-pillar-desc">Instant NVMe LXC containers and shared Radeon R9700 GPUs · <strong>from $0.37/mo</strong> (3-yr) or <strong>$5.50/yr</strong>.</p>
+          </a>
+
+          <a class="ag-pillar" href="https://natvps.cc/game-servers">
+            <span class="ag-pillar-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22.8 7.5H9.2A5.2 5.2 0 0 0 4.05 12.1L3.2 20.4A3.8 3.8 0 0 0 7 24.6c1.3 0 2.1-.6 2.8-1.3l1.9-1.9a2.5 2.5 0 0 1 1.8-.7h5a2.5 2.5 0 0 1 1.8.7l1.9 1.9c.7.7 1.5 1.3 2.8 1.3a3.8 3.8 0 0 0 3.8-4.2L27.95 12.1A5.2 5.2 0 0 0 22.8 7.5Z" />
+                <path d="M8.8 15.5H13.2M11 13.3V17.7" />
+                <circle cx="20" cy="16.6" r="1.2" fill="currentColor" stroke="none" />
+                <circle cx="23.2" cy="14" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <h2 class="ag-pillar-title"><span>Game Servers</span><span class="ag-pillar-arr" aria-hidden="true">&rarr;</span></h2>
+            <p class="ag-pillar-desc">Low-latency game hosting with instant provisioning for Minecraft, Hytale, CS2, Rust, and 50+ titles · <strong>from $2.99/mo</strong>.</p>
+          </a>
+
+          <a class="ag-pillar" href="https://natvps.cc/dedicated">
+            <span class="ag-pillar-ico" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4.5" y="5.5" width="23" height="8.5" rx="2.2" />
+                <rect x="4.5" y="18" width="23" height="8.5" rx="2.2" />
+                <circle cx="9.2" cy="9.75" r="1.15" fill="currentColor" stroke="none" />
+                <circle cx="9.2" cy="22.25" r="1.15" fill="currentColor" stroke="none" />
+                <path d="M19.5 9.75H23.2M19.5 22.25H23.2" />
+              </svg>
+            </span>
+            <h2 class="ag-pillar-title"><span>Dedicated Servers</span><span class="ag-pillar-arr" aria-hidden="true">&rarr;</span></h2>
+            <p class="ag-pillar-desc">Bare-metal servers in Vilnius with unshared CPU cores, up to 4 TB NVMe, and static Telia mobile carrier IP · <strong>from $89/mo</strong>.</p>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>1. Micro NAT LXC Virtual Servers (USA, Lithuania &amp; Finland)</h2>
-      <p class="sub">Includes 20 TCP/UDP IPv4 Ports + 1 SSH Port, 80/443 Auto-TLS Domains, 70 1-Click Apps, and <code>/80</code> IPv6 (US &amp; FI). Save up to 20% on multi-year terms.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Plan</th>
-              <th>CPU &amp; RAM</th>
-              <th>NVMe</th>
-              <th>Bandwidth</th>
-              <th>Domains</th>
-              <th>1 Year</th>
-              <th>2 Years <span class="save">-10%</span></th>
-              <th>3 Years <span class="save">-20%</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong><a href="https://natvps.cc/vps" style="color:#0351FB;text-decoration:none;">LXC-NAT-256</a></strong></td>
-              <td>1 vCore · 256 MB</td>
-              <td>6 GB</td>
-              <td>800 GB/mo</td>
-              <td>3</td>
-              <td><strong>$5.50</strong> ($0.46/mo)</td>
-              <td><strong>$9.90</strong> ($0.41/mo)</td>
-              <td><strong>$13.20</strong> ($0.37/mo)</td>
-            </tr>
-            <tr>
-              <td><strong><a href="https://natvps.cc/vps" style="color:#0351FB;text-decoration:none;">LXC-NAT-512</a></strong></td>
-              <td>1 vCore · 512 MB</td>
-              <td>10 GB</td>
-              <td>1 TB/mo</td>
-              <td>5</td>
-              <td><strong>$7.00</strong> ($0.58/mo)</td>
-              <td><strong>$12.60</strong> ($0.53/mo)</td>
-              <td><strong>$16.80</strong> ($0.47/mo)</td>
-            </tr>
-            <tr>
-              <td><strong><a href="https://natvps.cc/vps" style="color:#0351FB;text-decoration:none;">LXC-NAT-1G</a></strong></td>
-              <td>1 vCore · 1 GB</td>
-              <td>20 GB</td>
-              <td>1.5 TB/mo</td>
-              <td>10</td>
-              <td><strong>$11.99</strong> ($1.00/mo)</td>
-              <td><strong>$21.58</strong> ($0.90/mo)</td>
-              <td><strong>$28.78</strong> ($0.80/mo)</td>
-            </tr>
-            <tr>
-              <td><strong><a href="https://natvps.cc/vps" style="color:#0351FB;text-decoration:none;">LXC-NAT-2G</a></strong></td>
-              <td>2 vCores · 2 GB</td>
-              <td>35 GB</td>
-              <td>2.5 TB/mo</td>
-              <td>15</td>
-              <td><strong>$17.99</strong> ($1.50/mo)</td>
-              <td><strong>$32.38</strong> ($1.35/mo)</td>
-              <td><strong>$43.18</strong> ($1.20/mo)</td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- 2. Signature Rounded Blue Catalog Shell with Stepped ASCII Gutters -->
+    <section class="catalog-shell" id="tariffs" aria-label="Interactive NAT LXC and GPU plans">
+      <div class="container">
+        <div class="catalog-block">
+          <div class="section-heading">
+            <div>
+              <h2>LXC NAT Virtual Servers</h2>
+              <p>Select a data center to inspect live browser round-trip latency, High-RAM tiers, and multi-year discounts</p>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Display mode">
+              <button class="view-btn is-active" type="button" data-view-mode="cards" aria-label="Cards view" aria-pressed="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="2.5" width="6" height="6" rx="1.6" /><rect x="11.5" y="2.5" width="6" height="6" rx="1.6" /><rect x="2.5" y="11.5" width="6" height="6" rx="1.6" /><rect x="11.5" y="11.5" width="6" height="6" rx="1.6" /></svg>
+              </button>
+              <button class="view-btn" type="button" data-view-mode="table" aria-label="Table view" aria-pressed="false">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="3.5" width="15" height="13" rx="2" /><path d="M2.5 8h15M8 8v8.5" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Location Selector (populated + ping-tested by app.js) -->
+          <div class="locations-grid" id="loc-selector" role="radiogroup" aria-label="Server locations"></div>
+
+          <!-- Micro NAT LXC Multi-Year Switcher -->
+          <div class="toolbar-row">
+            <div class="term-pills" role="group" aria-label="Micro NAT LXC billing period">
+              <button type="button" class="term-pill is-active" data-micro-term="y1">1 Year</button>
+              <button type="button" class="term-pill" data-micro-term="y2">2 Years <span class="save-chip">-10%</span></button>
+              <button type="button" class="term-pill" data-micro-term="y3">3 Years <span class="save-chip save-chip--top">-20%</span></button>
+            </div>
+            <a class="btn btn-ghost" href="https://natvps.cc/looking-glass">
+              <span>Full Looking Glass &amp; Subnets &rarr;</span>
+            </a>
+          </div>
+
+          <!-- Dynamic Cards + Crawler-Friendly Initial Fallback Table -->
+          <div id="dynamic-catalog">
+            <div class="table-shell">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Plan</th>
+                    <th>Specs</th>
+                    <th>1 Year</th>
+                    <th>2 Years (-10%)</th>
+                    <th>3 Years (-20%)</th>
+                    <th>Deploy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong><a href="https://natvps.cc/vps">LXC-NAT-256</a></strong></td>
+                    <td>1 vCore · 256 MB RAM · 6 GB NVMe · 800 GB/mo · 3 Domains</td>
+                    <td>$5.50 ($0.46/mo)</td>
+                    <td>$9.90 ($0.41/mo)</td>
+                    <td><strong>$13.20 ($0.37/mo)</strong></td>
+                    <td><a href="https://my.natvps.cc/products/nat-lxc-usa-tampa/nat-256/checkout">Order &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong><a href="https://natvps.cc/vps">LXC-NAT-512</a></strong></td>
+                    <td>1 vCore · 512 MB RAM · 10 GB NVMe · 1 TB/mo · 5 Domains</td>
+                    <td>$7.00 ($0.58/mo)</td>
+                    <td>$12.60 ($0.53/mo)</td>
+                    <td><strong>$16.80 ($0.47/mo)</strong></td>
+                    <td><a href="https://my.natvps.cc/products/nat-lxc-usa-tampa/nat-512/checkout">Order &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong><a href="https://natvps.cc/vps">LXC-NAT-1G</a></strong></td>
+                    <td>1 vCore · 1 GB RAM · 20 GB NVMe · 1.5 TB/mo · 10 Domains</td>
+                    <td>$11.99 ($1.00/mo)</td>
+                    <td>$21.58 ($0.90/mo)</td>
+                    <td><strong>$28.78 ($0.80/mo)</strong></td>
+                    <td><a href="https://my.natvps.cc/products/nat-lxc-usa-tampa/nat-1g/checkout">Order &rarr;</a></td>
+                  </tr>
+                  <tr>
+                    <td><strong><a href="https://natvps.cc/vps">LXC-NAT-2G</a></strong></td>
+                    <td>2 vCores · 2 GB RAM · 35 GB NVMe · 2.5 TB/mo · 15 Domains</td>
+                    <td>$17.99 ($1.50/mo)</td>
+                    <td>$32.38 ($1.35/mo)</td>
+                    <td><strong>$43.18 ($1.20/mo)</strong></td>
+                    <td><a href="https://my.natvps.cc/products/nat-lxc-usa-tampa/nat-2g/checkout">Order &rarr;</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>2. High-RAM NAT LXC Virtual Servers (Lithuania &amp; Finland)</h2>
-      <p class="sub">Built for heavier Docker Compose stacks, self-hosted Git (Gitea/Forgejo), automation (n8n), databases, and CI runners without paying extra for a dedicated IPv4.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Plan</th>
-              <th>Specifications</th>
-              <th>1 Month</th>
-              <th>3 Months <span class="save">-5%</span></th>
-              <th>6 Months <span class="save">-10%</span></th>
-              <th>1 Year <span class="save">-17%</span></th>
-              <th>2 Years <span class="save">-25%</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong><a href="https://natvps.cc/vps?loc=lt#tariffs" style="color:#0351FB;text-decoration:none;">LXC-NAT-4G</a></strong></td>
-              <td>2 vCores · 4 GB RAM · 50 GB NVMe · 4 TB · 20 Domains</td>
-              <td><strong>$2.99</strong></td>
-              <td><strong>$8.52</strong> ($2.84/mo)</td>
-              <td><strong>$16.15</strong> ($2.69/mo)</td>
-              <td><strong>$29.90</strong> ($2.49/mo)</td>
-              <td><strong>$53.82</strong> ($2.24/mo)</td>
-            </tr>
-            <tr>
-              <td><strong><a href="https://natvps.cc/vps?loc=lt#tariffs" style="color:#0351FB;text-decoration:none;">LXC-NAT-8G</a></strong></td>
-              <td>4 vCores · 8 GB RAM · 90 GB NVMe · 6 TB · 30 Domains</td>
-              <td><strong>$5.49</strong></td>
-              <td><strong>$15.65</strong> ($5.22/mo)</td>
-              <td><strong>$29.65</strong> ($4.94/mo)</td>
-              <td><strong>$54.90</strong> ($4.58/mo)</td>
-              <td><strong>$98.82</strong> ($4.12/mo)</td>
-            </tr>
-            <tr>
-              <td><strong><a href="https://natvps.cc/vps?loc=lt#tariffs" style="color:#0351FB;text-decoration:none;">LXC-NAT-16G</a></strong></td>
-              <td>6 vCores · 16 GB RAM · 160 GB NVMe · 10 TB · 40 Domains</td>
-              <td><strong>$9.99</strong></td>
-              <td><strong>$28.47</strong> ($9.49/mo)</td>
-              <td><strong>$53.95</strong> ($8.99/mo)</td>
-              <td><strong>$99.90</strong> ($8.33/mo)</td>
-              <td><strong>$179.82</strong> ($7.49/mo)</td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- 3. Open-Source CLI Toolkit & Config Snippets -->
+    <section class="toolkit-section" id="toolkit">
+      <div class="container">
+        <div class="section-heading" style="margin-bottom:8px;">
+          <div>
+            <h2>Open-Source CLI Toolkit</h2>
+            <p>Audit container resources, port forwarding, and live multi-region latency directly from your terminal</p>
+          </div>
+          <a class="btn btn-ghost" href="https://github.com/natvps-cc/natvps">
+            <span>Browse Scripts &amp; Examples on GitHub &rarr;</span>
+          </a>
+        </div>
+
+        <div class="toolkit-grid">
+          <div class="term-card">
+            <div>
+              <div class="term-top">
+                <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="term-label">scripts/latency-check.sh</span>
+              </div>
+              <h3 class="term-title">Multi-Region HTTPS Latency Benchmark</h3>
+              <p class="term-desc">Measures connection-warmed HTTPS round-trip time across Tampa (AMD EPYC 7742), Vilnius (Ryzen 9 5950X), and Helsinki (Core i7-7700) and recommends your lowest-latency node.</p>
+            </div>
+            <div class="cmd-box">
+              <code>curl -fsSL https://raw.githubusercontent.com/natvps-cc/natvps/main/scripts/latency-check.sh | bash</code>
+              <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/natvps-cc/natvps/main/scripts/latency-check.sh | bash">Copy</button>
+            </div>
+          </div>
+
+          <div class="term-card">
+            <div>
+              <div class="term-top">
+                <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="term-label">scripts/nat-doctor.sh</span>
+              </div>
+              <h3 class="term-title">Inside-Container Readiness &amp; Port Diagnostic</h3>
+              <p class="term-desc">Verifies cgroup v2 memory limits, Btrfs NVMe disk health, <code>/dev/net/tun</code> &amp; <code>/dev/fuse</code> availability for WireGuard and nested Docker, IPv4/IPv6 egress, and active listeners.</p>
+            </div>
+            <div class="cmd-box">
+              <code>curl -fsSL https://raw.githubusercontent.com/natvps-cc/natvps/main/scripts/nat-doctor.sh | bash</code>
+              <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/natvps-cc/natvps/main/scripts/nat-doctor.sh | bash">Copy</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="grid-3">
-      <div class="mini-card">
-        <h3>Shared AMD R9700 GPU Slices</h3>
-        <p>Hardware-isolated 4 GB ($12.99/mo), 8 GB ($24.99/mo), and 16 GB ($44.99/mo) GDDR6 VRAM slices on Ryzen 9 5950X in Vilnius for Ollama, Open WebUI, and ROCm/Vulkan inference.</p>
-        <a href="https://natvps.cc/vps?loc=lt#tariffs">Explore GPU Plans &rarr;</a>
-      </div>
-      <div class="mini-card">
-        <h3>50+ Instant Game Servers</h3>
-        <p>Low-latency game hosting from $2.99/mo for Minecraft, Hytale, Counter-Strike 2, Rust, Valheim, Palworld, Terraria, Factorio, Satisfactory, and Garry's Mod.</p>
-        <a href="https://natvps.cc/game-servers">Browse Game Servers &rarr;</a>
-      </div>
-      <div class="mini-card">
-        <h3>Mobile Carrier IP Bare-Metal</h3>
-        <p>Dedicated Intel Core bare-metal servers in Vilnius, Lithuania from $89/mo with up to 64 GB DDR4, 4 TB NVMe, and an exclusive Static Telia Mobile Carrier IPv4.</p>
-        <a href="https://natvps.cc/dedicated">Configure Bare-Metal &rarr;</a>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>3. Open-Source Diagnostic &amp; Latency CLI Scripts</h2>
-      <p class="sub">Test round-trip latency across Tampa (AMD EPYC 7742), Vilnius (AMD Ryzen 9 5950X), and Helsinki (Intel Core i7-7700), or audit an active container in 1 command:</p>
-      <strong>Multi-Region HTTPS Latency Benchmark:</strong>
-      <pre><code>curl -fsSL https://raw.githubusercontent.com/natvps-cc/natvps/main/scripts/latency-check.sh | bash</code></pre>
-      <strong>Inside-Container NAT LXC Readiness Diagnostic:</strong>
-      <pre><code>curl -fsSL https://raw.githubusercontent.com/natvps-cc/natvps/main/scripts/nat-doctor.sh | bash</code></pre>
-    </section>
+    <!-- 4. Bottom CTA Banner -->
+    <div class="container">
+      <section class="cta-banner" aria-label="Deploy a server">
+        <div>
+          <h2>Test natvps.cc risk-free for 7 days</h2>
+          <p>Launch an AMD EPYC or Ryzen 9 NVMe container in under 60 seconds with 20+1 IPv4 ports, automatic 80/443 HTTPS, and 70 one-click apps.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-large" href="https://natvps.cc/vps#tariffs">Deploy a Server &rarr;</a>
+          <a class="btn btn-ghost btn-large" href="https://docs.natvps.cc">Read Documentation</a>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <p>
-        <strong><a href="https://natvps.cc">natvps.cc</a></strong> is operated by <strong>yeyok sp</strong> (Company Reg. No. 307433085, Republic of Lithuania, EU) ·
-        <a href="https://my.natvps.cc">Client Panel</a> ·
-        <a href="https://docs.natvps.cc">Documentation</a> ·
-        <a href="https://natvps.cc/apps">70 1-Click Apps</a> ·
-        <a href="https://natvps.cc/looking-glass">Looking Glass</a> ·
-        <a href="https://natvps.cc/blog">Blog</a> ·
-        <a href="https://natvps.cc/terms">Terms</a> ·
-        <a href="https://natvps.cc/refund">7-Day Refund Policy</a>
-      </p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-logo" href="https://natvps.cc">
+            <img src="./assets/natvps-logo-light.svg" alt="natvps.cc" width="140" height="26" />
+          </a>
+          <p>Instant NVMe NAT LXC containers, Shared AMD Radeon AI PRO R9700 GPU slices, 50+ multiplayer game servers, and static mobile carrier IP bare-metal.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Infrastructure</h4>
+          <ul>
+            <li><a href="https://natvps.cc/vps">NAT LXC Virtual Servers</a></li>
+            <li><a href="https://natvps.cc/vps?loc=lt#tariffs">Shared AMD R9700 GPU Slices</a></li>
+            <li><a href="https://natvps.cc/game-servers">Dedicated Game Servers</a></li>
+            <li><a href="https://natvps.cc/dedicated">Mobile Carrier IP Bare-Metal</a></li>
+            <li><a href="https://natvps.cc/apps">70 1-Click Applications</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Developer Resources</h4>
+          <ul>
+            <li><a href="https://docs.natvps.cc">Official Documentation</a></li>
+            <li><a href="https://docs.natvps.cc/ipv4-port-forwarding">80/443 Auto-TLS &amp; Port Forwarding</a></li>
+            <li><a href="https://natvps.cc/looking-glass">Network Looking Glass</a></li>
+            <li><a href="https://natvps.cc/blog">Engineering Blog</a></li>
+            <li><a href="https://github.com/natvps-cc/natvps">GitHub Toolkit &amp; Benchmarks</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portal &amp; Policies</h4>
+          <ul>
+            <li><a href="https://my.natvps.cc">Client Area &amp; Billing</a></li>
+            <li><a href="https://natvps.cc/about">About natvps.cc</a></li>
+            <li><a href="https://natvps.cc/refund">7-Day Refund Policy</a></li>
+            <li><a href="https://natvps.cc/terms">Terms of Service</a></li>
+            <li><a href="https://natvps.cc/aup">Acceptable Use Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2025-2026 <a href="https://natvps.cc" style="font-weight:600;text-decoration:none;color:#0351FB;">natvps.cc</a> · Operated by <strong>yeyok sp</strong> (Company Reg. No. 307433085, Vilnius, Republic of Lithuania, EU)</span>
+        <span>$0.00 Payment Gateway Fees · Instant Provisioning</span>
+      </div>
     </div>
   </footer>
+
+  <script defer src="./app.js?v=2"></script>
 </body>
 </html>
