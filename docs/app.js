@@ -152,8 +152,8 @@
         var pr = microPricing(p);
         var url = "https://my.natvps.cc/products/" + loc.cat + "/" + p.slugBase + loc.suffix + "/checkout";
         var billedHtml = pr.anchor
-          ? '<span class="plan-strike">' + fmt(pr.anchor) + '</span><strong>' + fmt(pr.total) + '</strong> ' + pr.cycle
-          : "Billed <strong>" + fmt(pr.total) + "</strong> " + pr.cycle;
+          ? '<span class="plan-strike">' + fmt(pr.anchor) + '</span><span style="font-weight:500;color:#0B1220;">' + fmt(pr.total) + '</span> ' + pr.cycle
+          : 'Billed <span style="font-weight:500;color:#0B1220;">' + fmt(pr.total) + '</span> ' + pr.cycle;
         html += (
           '<article class="plan-card ' + (p.popular ? "is-popular" : "") + '">' +
             (p.popular ? '<span class="pop-badge">Most Popular</span>' : (pr.save > 0 ? '<span class="pop-badge">Save ' + pr.save + '%</span>' : "")) +
@@ -181,15 +181,16 @@
       MICRO_PLANS.forEach(function (p) {
         var pr = microPricing(p);
         var url = "https://my.natvps.cc/products/" + loc.cat + "/" + p.slugBase + loc.suffix + "/checkout";
+        var shortDom = p.dom.replace("Auto-TLS ", "");
         html += (
           '<tr>' +
-            '<td><strong>' + p.name + '</strong></td>' +
+            '<td><span style="font-weight:550;color:#0B1220;">' + p.name + '</span></td>' +
             '<td>' + p.vcpu + ' · ' + p.ram + '</td>' +
             '<td>' + p.disk + ' · ' + p.bw + '</td>' +
-            '<td>' + p.dom + ' · ' + (loc.hasIpv6 ? "/80 IPv6" : "20 Ports") + '</td>' +
-            '<td><strong style="color:#0351FB;">' + fmt(pr.mo) + '/mo</strong></td>' +
-            '<td>' + (pr.anchor ? '<span class="plan-strike">' + fmt(pr.anchor) + '</span>' : "") + '<strong>' + fmt(pr.total) + '</strong> ' + pr.cycle + '</td>' +
-            '<td style="text-align:right;"><a class="btn btn-primary" style="height:32px;padding:0 14px;font-size:13px;" href="' + url + '">Deploy &rarr;</a></td>' +
+            '<td>' + shortDom + ' · ' + (loc.hasIpv6 ? "/80 IPv6" : "20 Ports") + '</td>' +
+            '<td><span style="color:#0351FB;font-weight:500;">' + fmt(pr.mo) + '/mo</span></td>' +
+            '<td>' + (pr.anchor ? '<span class="plan-strike">' + fmt(pr.anchor) + '</span>' : "") + '<span style="font-weight:500;color:#0B1220;">' + fmt(pr.total) + '</span> ' + pr.cycle + '</td>' +
+            '<td style="text-align:right;"><a class="btn btn-primary" style="height:32px;padding:0 13px;font-size:13px;" href="' + url + '">Deploy &rarr;</a></td>' +
           '</tr>'
         );
       });
@@ -223,8 +224,8 @@
         var pr = highPricing(hp);
         var url = "https://my.natvps.cc/products/" + loc.cat + "/" + hp.slugBase + loc.suffix + "/checkout";
         var billedHtml = pr.anchor
-          ? '<span class="plan-strike">' + fmt(pr.anchor) + '</span><strong>' + fmt(pr.total) + '</strong> ' + pr.cycle
-          : (state.highTerm === "m1" ? "Billed monthly" : "Billed <strong>" + fmt(pr.total) + "</strong> " + pr.cycle);
+          ? '<span class="plan-strike">' + fmt(pr.anchor) + '</span><span style="font-weight:500;color:#0B1220;">' + fmt(pr.total) + '</span> ' + pr.cycle
+          : (state.highTerm === "m1" ? "Billed monthly" : 'Billed <span style="font-weight:500;color:#0B1220;">' + fmt(pr.total) + '</span> ' + pr.cycle);
         html += (
           '<article class="plan-card ' + (hp.popular ? "is-popular" : "") + '">' +
             (pr.save > 0 ? '<span class="pop-badge">Save ' + pr.save + '%</span>' : "") +
