@@ -870,7 +870,7 @@ a { color: inherit; }
   letter-spacing: -0.02em;
 }
 
-.subhead-kicker span {
+.subhead-kicker > div > span {
   font-size: 13.5px;
   color: var(--ink-600);
 }
