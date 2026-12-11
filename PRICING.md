@@ -39,9 +39,9 @@ Hardware-isolated GDDR6 VRAM slices carved off a workstation **AMD Radeon AI PRO
 
 | Plan | Dedicated GPU VRAM | CPU & System RAM | NVMe Disk | Bandwidth / mo | Auto-TLS Domains | Monthly | Deploy |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **LXC-GPU-4G** | **4 GB GDDR6** | 2 vCores · 8 GB RAM | 40 GB | 3 TB | 10 domains | **$12.99/mo** | [Order LT](https://my.natvps.cc/products/shared-gpu-lithuania/gpu-4g/checkout) |
-| **LXC-GPU-8G** | **8 GB GDDR6** | 4 vCores · 16 GB RAM | 80 GB | 5 TB | 15 domains | **$24.99/mo** | [Order LT](https://my.natvps.cc/products/shared-gpu-lithuania/gpu-8g/checkout) |
-| **LXC-GPU-16G** | **16 GB GDDR6** | 8 vCores · 32 GB RAM | 150 GB | 10 TB | 25 domains | **$44.99/mo** | [Order LT](https://my.natvps.cc/products/shared-gpu-lithuania/gpu-16g/checkout) |
+| **LXC-GPU-4G** | **4 GB GDDR6** | 2 vCores · 8 GB RAM | 40 GB | 3 TB | 10 domains | **$19.99/mo** | [Order LT](https://my.natvps.cc/products/shared-gpu-lithuania/gpu-4g/checkout) |
+| **LXC-GPU-8G** | **8 GB GDDR6** | 4 vCores · 16 GB RAM | 80 GB | 5 TB | 15 domains | **$36.99/mo** | [Order LT](https://my.natvps.cc/products/shared-gpu-lithuania/gpu-8g/checkout) |
+| **LXC-GPU-16G** | **16 GB GDDR6** | 8 vCores · 32 GB RAM | 150 GB | 10 TB | 25 domains | **$69.99/mo** | [Order LT](https://my.natvps.cc/products/shared-gpu-lithuania/gpu-16g/checkout) |
 
 ---
 

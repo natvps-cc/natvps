@@ -90,7 +90,7 @@ See **[BENCHMARKS.md](./BENCHMARKS.md)** for full storage, isolation, and reprod
 
 ### 3. Shared AMD R9700 GPU Slices, Game Hosting & Bare-Metal
 
-- **[Shared AMD Radeon AI PRO R9700 GPU LXC](https://natvps.cc/vps?loc=lt#tariffs) (Vilnius, LT):** `4 GB` (`$12.99/mo`), `8 GB` (`$24.99/mo`), and `16 GB` (`$44.99/mo`) dedicated GDDR6 VRAM slices for Ollama, Open WebUI, and ROCm/Vulkan inference.
+- **[Shared AMD Radeon AI PRO R9700 GPU LXC](https://natvps.cc/vps?loc=lt#tariffs) (Vilnius, LT):** `4 GB` (`$19.99/mo`), `8 GB` (`$36.99/mo`), and `16 GB` (`$69.99/mo`) dedicated GDDR6 VRAM slices for Ollama, Open WebUI, and ROCm/Vulkan inference.
 - **[Dedicated Game Servers](https://natvps.cc/game-servers) (`from $2.99/mo`):** Instant deployment across 50+ titles (Minecraft, Hytale, CS2, Rust, Valheim, Palworld, Terraria, Factorio, Satisfactory).
 - **[Bare-Metal Dedicated Servers](https://natvps.cc/dedicated) (`from $89/mo`):** Unshared Intel Core hardware in Vilnius with an exclusive **Static Telia Mobile Carrier IPv4**.
 

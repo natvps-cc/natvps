@@ -60,9 +60,9 @@
   };
 
   var GPU_PLANS = [
-    { name: "LXC-GPU-4G", slug: "gpu-4g", vram: "4 GB Dedicated GDDR6", vcpu: "2 vCores · 8 GB RAM", disk: "40 GB NVMe", bw: "3 TB / mo", dom: "10 Auto-TLS domains", popular: false, price: 12.99 },
-    { name: "LXC-GPU-8G", slug: "gpu-8g", vram: "8 GB Dedicated GDDR6", vcpu: "4 vCores · 16 GB RAM", disk: "80 GB NVMe", bw: "5 TB / mo", dom: "15 Auto-TLS domains", popular: true, price: 24.99 },
-    { name: "LXC-GPU-16G", slug: "gpu-16g", vram: "16 GB Dedicated GDDR6", vcpu: "8 vCores · 32 GB RAM", disk: "150 GB NVMe", bw: "10 TB / mo", dom: "25 Auto-TLS domains", popular: false, price: 44.99 }
+    { name: "LXC-GPU-4G", slug: "gpu-4g", vram: "4 GB Dedicated GDDR6", vcpu: "2 vCores · 8 GB RAM", disk: "40 GB NVMe", bw: "3 TB / mo", dom: "10 Auto-TLS domains", popular: false, price: 19.99 },
+    { name: "LXC-GPU-8G", slug: "gpu-8g", vram: "8 GB Dedicated GDDR6", vcpu: "4 vCores · 16 GB RAM", disk: "80 GB NVMe", bw: "5 TB / mo", dom: "15 Auto-TLS domains", popular: true, price: 36.99 },
+    { name: "LXC-GPU-16G", slug: "gpu-16g", vram: "16 GB Dedicated GDDR6", vcpu: "8 vCores · 32 GB RAM", disk: "150 GB NVMe", bw: "10 TB / mo", dom: "25 Auto-TLS domains", popular: false, price: 69.99 }
   ];
 
   var state = {
