@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>natvps.cc · NVMe NAT LXC VPS, Shared AMD R9700 GPU &amp; Game Hosting</title>
-  <meta name="description" content="Open-source NAT LXC diagnostic toolkit, live multi-region latency benchmarks, and transparent multi-year pricing for natvps.cc across USA (Tampa), Lithuania (Vilnius), and Finland (Helsinki) from $5.50/yr ($0.37/mo on 3-yr plans)." />
+  <title>natvps.cc · NVMe NAT LXC, Datacenter &amp; 5G NAT KVM, Shared AMD R9700 GPU &amp; Game Hosting</title>
+  <meta name="description" content="Open-source diagnostic toolkit, live multi-region latency benchmarks, and transparent multi-year pricing for natvps.cc NVMe NAT LXC (from $5.50/yr), Datacenter NAT KVM (from $6.99/yr), 5G Mobile Carrier NAT KVM (from $4.99/mo), and Shared R9700 GPUs across USA, Lithuania, and Finland." />
   <link rel="canonical" href="https://natvps-cc.github.io/natvps/" />
   <link rel="icon" type="image/svg+xml" href="./assets/natvps-favicon.svg" />
   <link rel="preload" href="./assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=255" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="natvps.cc · Instant NVMe NAT LXC, Shared AMD R9700 GPU &amp; Game Hosting" />
-  <meta property="og:description" content="AMD EPYC, Ryzen 9 &amp; Core i7 NVMe containers with 20 IPv4 ports + SSH, built-in 80/443 Auto-TLS domains, /80 IPv6, and 70 1-Click Apps from $5.50/yr." />
+  <meta property="og:title" content="natvps.cc · NVMe NAT LXC, Datacenter &amp; 5G NAT KVM, Shared R9700 GPU &amp; Game Hosting" />
+  <meta property="og:description" content="AMD EPYC, Ryzen 9, Xeon &amp; Core i7/i5 NAT LXC &amp; Proxmox KVM servers with 10-20 IPv4 ports + SSH, built-in 80/443 Auto-TLS domains, /80 IPv6, Telia 5G Mobile IP, and 70 1-Click Apps from $5.50/yr." />
   <meta property="og:url" content="https://natvps-cc.github.io/natvps/" />
   <meta property="og:image" content="https://natvps.cc/assets/og-cover.jpg?v=3" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -46,8 +46,8 @@
           "@type": "AggregateOffer",
           "priceCurrency": "USD",
           "lowPrice": "5.50",
-          "highPrice": "179.82",
-          "offerCount": "17",
+          "highPrice": "1259.82",
+          "offerCount": "31",
           "url": "https://natvps.cc/vps"
         }
       }
@@ -63,7 +63,7 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#tariffs">NAT LXC &amp; GPU</a>
+        <a href="#tariffs">LXC, KVM &amp; GPU</a>
         <a href="https://natvps.cc/game-servers">Game Servers</a>
         <a href="https://natvps.cc/dedicated">Dedicated</a>
         <a href="https://natvps.cc/apps">70 1-Click Apps</a>
@@ -101,7 +101,7 @@
           </h1>
 
           <p class="hero-subtitle">
-            Instant NVMe LXC containers across the United States, Lithuania, and Finland with 20 IPv4 ports + SSH, built-in 80/443 Let's Encrypt Auto-TLS domains, routed <code>/80</code> IPv6, Shared AMD R9700 GPUs, and 70 1-Click Apps.
+            Instant NVMe LXC containers, Datacenter &amp; 5G Mobile Carrier Proxmox KVM VMs, and Shared AMD R9700 GPUs across the United States, Lithuania, and Finland with forwarded IPv4 ports + SSH, built-in 80/443 Auto-TLS domains, routed <code>/80</code> IPv6, and 70 1-Click Apps.
           </p>
 
           <div class="hero-actions">
@@ -146,7 +146,7 @@
               </svg>
             </span>
             <h2 class="ag-pillar-title"><span>Virtual &amp; GPU Servers</span><span class="ag-pillar-arr" aria-hidden="true">&rarr;</span></h2>
-            <p class="ag-pillar-desc">Instant NVMe LXC containers and shared Radeon R9700 GPUs · <strong>from $0.37/mo</strong> (3-yr) or <strong>$5.50/yr</strong>.</p>
+            <p class="ag-pillar-desc">Instant NVMe LXC, Datacenter &amp; 5G Mobile KVM, and shared R9700 GPUs · <strong>from $0.37/mo</strong> (3-yr) or <strong>$5.50/yr</strong>.</p>
           </a>
 
           <a class="ag-pillar" href="https://natvps.cc/game-servers">
@@ -185,16 +185,22 @@
         <div class="catalog-block">
           <div class="section-heading">
             <div>
-              <h2>LXC NAT Virtual Servers</h2>
-              <p>Select a data center to inspect live browser round-trip latency, High-RAM tiers, and multi-year discounts</p>
+              <h2 id="catalog-heading">NAT LXC, KVM &amp; GPU Servers</h2>
+              <p>Switch between LXC &amp; Shared GPU or Proxmox KVM &amp; 5G Mobile to inspect live browser round-trip latency and multi-term pricing</p>
             </div>
-            <div class="view-toggle" role="group" aria-label="Display mode">
-              <button class="view-btn is-active" type="button" data-view-mode="cards" aria-label="Cards view" aria-pressed="true">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="2.5" width="6" height="6" rx="1.6" /><rect x="11.5" y="2.5" width="6" height="6" rx="1.6" /><rect x="2.5" y="11.5" width="6" height="6" rx="1.6" /><rect x="11.5" y="11.5" width="6" height="6" rx="1.6" /></svg>
-              </button>
-              <button class="view-btn" type="button" data-view-mode="table" aria-label="Table view" aria-pressed="false">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="3.5" width="15" height="13" rx="2" /><path d="M2.5 8h15M8 8v8.5" /></svg>
-              </button>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <div class="term-pills" role="group" aria-label="Virtualization family">
+                <button type="button" class="term-pill is-active" data-virt-family="lxc">NAT LXC &amp; R9700 GPU</button>
+                <button type="button" class="term-pill" data-virt-family="kvm">Datacenter &amp; 5G KVM <span class="save-chip save-chip--top">NEW</span></button>
+              </div>
+              <div class="view-toggle" role="group" aria-label="Display mode">
+                <button class="view-btn is-active" type="button" data-view-mode="cards" aria-label="Cards view" aria-pressed="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="2.5" width="6" height="6" rx="1.6" /><rect x="11.5" y="2.5" width="6" height="6" rx="1.6" /><rect x="2.5" y="11.5" width="6" height="6" rx="1.6" /><rect x="11.5" y="11.5" width="6" height="6" rx="1.6" /></svg>
+                </button>
+                <button class="view-btn" type="button" data-view-mode="table" aria-label="Table view" aria-pressed="false">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="3.5" width="15" height="13" rx="2" /><path d="M2.5 8h15M8 8v8.5" /></svg>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -202,7 +208,7 @@
           <div class="locations-grid" id="loc-selector" role="radiogroup" aria-label="Server locations"></div>
 
           <!-- Micro NAT LXC Multi-Year Switcher -->
-          <div class="toolbar-row">
+          <div class="toolbar-row" id="lxc-toolbar">
             <div class="term-pills" role="group" aria-label="Micro NAT LXC billing period">
               <button type="button" class="term-pill is-active" data-micro-term="y1">1 Year</button>
               <button type="button" class="term-pill" data-micro-term="y2">2 Years <span class="save-chip">-10%</span></button>
@@ -289,7 +295,7 @@
                 <span class="term-label">scripts/latency-check.sh</span>
               </div>
               <h3 class="term-title">Multi-Region HTTPS Latency Benchmark</h3>
-              <p class="term-desc">Measures connection-warmed HTTPS round-trip time across Tampa (AMD EPYC 7742), Vilnius (Ryzen 9 5950X), and Helsinki (Core i7-7700) and recommends your lowest-latency node.</p>
+              <p class="term-desc">Measures connection-warmed HTTPS round-trip time across Tampa (AMD EPYC 7742), Vilnius LXC/GPU (Ryzen 9 5950X), Vilnius Datacenter KVM (2x Xeon E5-2690 v4), Vilnius 5G Mobile KVM (Core i5-9500T), and Helsinki (Core i7-7700).</p>
             </div>
             <div class="cmd-box">
               <code>curl -fsSL https://raw.githubusercontent.com/natvps-cc/natvps/main/scripts/latency-check.sh | bash</code>
@@ -401,6 +407,6 @@
     </div>
   </footer>
 
-  <script defer src="./app.js?v=5"></script>
+  <script defer src="./app.js?v=6"></script>
 </body>
 </html>
