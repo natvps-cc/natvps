@@ -4,6 +4,7 @@
 [![AI Hub](https://img.shields.io/badge/AI%20Compute-30%20Workloads-1D4ED8?style=flat-square)](https://natvps.cc/ai)
 [![Docs](https://img.shields.io/badge/Docs-docs.natvps.cc-0B1220?style=flat-square)](https://docs.natvps.cc)
 [![Looking Glass](https://img.shields.io/badge/Looking%20Glass-8%20Nodes%20Live%20RTT-16A34A?style=flat-square)](https://natvps.cc/looking-glass)
+[![Status](https://img.shields.io/badge/Status-status.natvps.cc-10B981?style=flat-square)](https://status.natvps.cc)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](./LICENSE)
 
 Open-source diagnostics, multi-region latency benchmark scripts, WireGuard / Docker configuration examples, and transparent specification tables for **[natvps.cc](https://natvps.cc)** NVMe/SSD NAT LXC, Datacenter & 5G Mobile Carrier NAT KVM, Fractional AMD R9700 & Intel Arc Pro B60 GPUs, Bare-Metal Dedicated Servers, and Instant Game Hosting across **8 data center nodes in 5 countries**: **United States (Philadelphia, PA & Tampa, FL)**, **United Kingdom (Maidenhead)**, **Poland (Warsaw)**, **Lithuania (Vilnius)**, and **Finland (Helsinki)**.
