@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# latency-check.sh - Measure Live HTTPS RTT to All natvps.cc Data Centers
+# latency-check.sh - Measure Live HTTPS RTT to All 8 natvps.cc Data Centers
 # Repository: https://github.com/natvps-cc/natvps
 # Looking Glass: https://natvps.cc/looking-glass
 # ==============================================================================
@@ -22,11 +22,14 @@ printf "\n${BOLD}${BLUE}natvps.cc - Multi-Region Latency Benchmark (${SAMPLES} w
 printf "==============================================================================\n\n"
 
 NODES=(
-  "us|United States (Tampa, FL)      |AMD EPYC 7742 · LXC · /80 IPv6       |https://ping-us.natvps.cc/ping|https://natvps.cc/vps?loc=us#tariffs"
-  "lt|Lithuania (Vilnius LXC/GPU)    |Ryzen 9 5950X · NVMe & R9700 GPU     |https://ping-lt.natvps.cc/ping|https://natvps.cc/vps?loc=lt#tariffs"
-  "ltkvm|Lithuania (Vilnius DC KVM)     |2x Xeon E5-2690 v4 · Proxmox KVM     |https://ping-ltkvm.natvps.cc/ping|https://natvps.cc/vps?virt=kvm#tariffs"
-  "lt5g|Lithuania (Vilnius 5G KVM)     |Core i5-9500T · Telia 5G Mobile KVM  |https://ping-lt5g.natvps.cc/ping|https://natvps.cc/vps?virt=kvm&net=5g#tariffs"
-  "fi|Finland (Helsinki, EU)         |Intel Core i7-7700 · RAID-1 NVMe     |https://ping-fi.natvps.cc/ping|https://natvps.cc/vps?loc=fi#tariffs"
+  "usphl|USA (Philadelphia, PA)          |Ryzen 7 5700G · LXC & KVM · NVMe     |https://ping-usphl.natvps.cc/ping|https://natvps.cc/vps?loc=us#tariffs"
+  "us|USA (Tampa, FL)                 |AMD EPYC 7742 · LXC · /80 IPv6       |https://ping-us.natvps.cc/ping|https://natvps.cc/vps?loc=us#tariffs"
+  "uk|United Kingdom (Maidenhead)     |Xeon E-2388G · LXC & KVM · SSD       |https://ping-uk.natvps.cc/ping|https://natvps.cc/vps?loc=uk#tariffs"
+  "pl|Poland (Warsaw, EU)             |Ryzen 5 3600 · LXC & KVM · SSD+HDD   |https://ping-pl.natvps.cc/ping|https://natvps.cc/vps?loc=pl#tariffs"
+  "lt|Lithuania (Vilnius LXC/GPU)     |Ryzen 9 5950X · NVMe & R9700 GPU     |https://ping-lt.natvps.cc/ping|https://natvps.cc/vps?loc=lt#tariffs"
+  "ltkvm|Lithuania (Vilnius DC KVM)      |2x Xeon E5-2690 v4 · Proxmox KVM     |https://ping-ltkvm.natvps.cc/ping|https://natvps.cc/vps?virt=kvm#tariffs"
+  "lt5g|Lithuania (Vilnius 5G KVM)      |Core i5-9500T · Telia 5G Mobile KVM  |https://ping-lt5g.natvps.cc/ping|https://natvps.cc/vps?virt=kvm&net=5g#tariffs"
+  "fi|Finland (Helsinki, EU)          |Intel Core i7-7700 · RAID-1 NVMe     |https://ping-fi.natvps.cc/ping|https://natvps.cc/vps?loc=fi#tariffs"
 )
 
 BEST_MS=999999
@@ -58,7 +61,7 @@ for entry in "${NODES[@]}"; do
   if [ "$OK_COUNT" -gt 0 ]; then
     AVG_MS=$(awk -v tot="$TOTAL_MS" -v n="$OK_COUNT" 'BEGIN { printf "%.1f", tot / n }')
     AVG_INT=$(awk -v avg="$AVG_MS" 'BEGIN { printf "%d", avg * 10 }')
-    printf "  %-31s | %-36s | ${BOLD}%6s ms${RESET}\n" "$LABEL" "$HW" "$AVG_MS"
+    printf "  %-32s | %-36s | ${BOLD}%6s ms${RESET}\n" "$LABEL" "$HW" "$AVG_MS"
     if [ "$AVG_INT" -lt "$BEST_MS" ]; then
       BEST_MS="$AVG_INT"
       BEST_AVG="$AVG_MS"
@@ -66,7 +69,7 @@ for entry in "${NODES[@]}"; do
       BEST_URL="$ORDER_URL"
     fi
   else
-    printf "  %-31s | %-36s | unreachable\n" "$LABEL" "$HW"
+    printf "  %-32s | %-36s | unreachable\n" "$LABEL" "$HW"
   fi
 done
 
